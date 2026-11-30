@@ -28,11 +28,18 @@ Primary conversion: 20-min intro call via TidyCal; secondary: contact form.
 - Tracking: Every interactive button/CTA must carry `data-ph-event` and `data-ph-location`.
 - Blog schema: Flat frontmatter in `src/content/blog/*`, access exclusively via `getCollection()`.
 
+## Canonical Component & Wording Map
+- `Angebot.astro` (`#angebot`): The 3 thematic areas (`Gewinn & Marge`, `Preis & Angebot`, `Planung & Steuerung`) — rendered on Home (`variant="index"`) and `/angebot` (`variant="page"`).
+- `Ablauf.astro` (`#ablauf`): P·R·O·F·I·T Framework timeline on `/angebot`.
+- `Preise.astro` (`#preise`): The 3 pricing/collaboration cards (`Gewinnmodul`, `Gewinnoptimierung`, `Gewinnsteuerung`) on `/angebot`.
+- `Kontakt.astro` (`#kontakt`): Contact section (`20 Minuten Kennenlernen`, `60 Minuten Gewinndiagnose` → verbindliche Offerte + `ContactForm.astro`), used on Home, `/angebot`, and `/ueber-mich`.
+- `ProfilCard.astro`: Karl Aschwanden flip-card on `/ueber-mich`.
+- Booking CTAs: Standardized as `Termin vereinbaren` pointing to `https://tidycal.com/gewinnarchitekt/kennenlernen`.
+
 ## Known Gaps & Tech Debt
 - No shared layout: All pages duplicate `<head>` and PostHog snippet (no `BaseLayout.astro`).
-- Dead files: `src/index.css` (Tailwind v3), `src/components/oldservices_Mona.astro`, `debug_output.html`.
+- Dead files: `src/index.css` (Tailwind v3), `debug_output.html`.
 - Empty collection: `src/content/blog/` has no posts yet (triggers build warning).
 - Deprecations: `src/content.config.ts` uses deprecated `z` from `astro:content`.
 - Legal/Analytics mismatch: `datenschutz.astro` claims opt-in cookies, but PostHog runs unprompted.
-- Unstaged Git changes: Working edits present in `Diagnose.astro`, `Zielpublikum.astro`, `index.astro`.
 - Test suite: Zero automated unit/e2e tests exist (assumed testing is manual or visual).

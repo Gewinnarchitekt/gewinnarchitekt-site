@@ -1,117 +1,211 @@
 ---
 // src/components/Angebot.astro
-// Angebots-Karten (Gewinnmodul, Gewinnoptimierung, Gewinnsteuerung).
-// Enthält Eyebrow, Headline, Subline, Karten-Grid, Kleingedrucktes und CTA.
+// Single Source of Truth für alle Angebotsbereiche.
+// variant="index" → Darstellung auf der Startseite (num, question, title, description, link)
+// variant="page"  → Darstellung auf der Angebotsseite (num, title, description, items, Bild)
+import { Image } from 'astro:assets';
+import imgTowerFacade from '../assets/tower-facade.png';
+import imgRecursiveStairwell from '../assets/recursive-stairwell.png';
+import imgModularBuilding from '../assets/modular-building.png';
+
+interface Props {
+  variant?: 'index' | 'page';
+}
+
+const { variant = 'index' } = Astro.props;
+
+const angebote = [
+  {
+    num: '01',
+    id: 'gewinn-marge',
+    question: 'Reicht die Marge?',
+    title: 'Gewinn & Marge',
+    description: 'Verstehen Sie, wo Gewinn entsteht und wo er unterwegs verloren geht. Sie erhalten konkrete Handlungsempfehlungen heruntergebrochen auf Produkt-, Kunden- und Transaktionsebene.',
+    items: [
+      'Produkt- und Kundenprofitabilität',
+      'Einzelkundenanalyse',
+      'Preiswasserfall-Analyse',
+      'Gewinntreiberbaum',
+    ],
+    imageSide: 'right' as const,
+    alt: 'Architektonische Fassade mit klar aufsteigenden Linien',
+    image: imgTowerFacade,
+  },
+  {
+    num: '02',
+    id: 'preis-angebot',
+    question: 'Stimmt die Preislogik?',
+    title: 'Preis & Angebot',
+    description: 'Schärfen Sie Ihr Angebot von der Value Proposition bis zur Preispunktoptimierung. Sie erhalten skalierbare Preismodelle, zugeschnitten auf die Segmente mit der höchsten Zahlungsbereitschaft.',
+    items: [
+      'Wert- und Nutzenargumentation',
+      'Packaging & Angebotsstruktur',
+      'Preismetrik & Preisniveau',
+      'Konditionen- & Rabattlogik',
+    ],
+    imageSide: 'left' as const,
+    alt: 'Treppenhaus in Sichtbeton',
+    image: imgRecursiveStairwell,
+  },
+  {
+    num: '03',
+    id: 'planung-steuerung',
+    question: 'Rechnet sich das Vorhaben?',
+    title: 'Planung & Steuerung',
+    description: 'Bewerten Sie unterschiedliche Szenarien und planen Sie Ihr langfristiges Wachstum. Sie erhalten Klarheit über die besten Optionen.',
+    items: [
+      'Business Cases und Szenarien',
+      'Mittel- und Langfristplanung',
+      'Reporting und Abweichungsanalyse',
+      'Wachstumsstrategien',
+    ],
+    imageSide: 'right' as const,
+    alt: 'Modulare Gebäudestruktur mit klar gegliederten Elementen',
+    image: imgModularBuilding,
+  },
+];
 ---
 
-<section id="Angebot" class="bg-[#f9fafb] border-b border-[#e5e7eb]">
-  <div class="max-w-[1280px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
-    <!-- Eyebrow + Headline + Subline -->
-    <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-10">
-      <div class="col-span-12 lg:col-span-2">
-        <span class="label-eyebrow">Angebot</span>
+{/* ── Index-Variante: Übersichtszeilen auf der Startseite ──────────── */}
+{variant === 'index' && (
+  <section id="angebot" class="bg-[#f9fafb] border-b border-[#e5e7eb]">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10 py-20 lg:py-28">
+      <div class="grid grid-cols-12 gap-6 lg:gap-10 mb-16">
+        <div class="col-span-12 lg:col-span-2">
+          <span class="label-eyebrow">Angebot</span>
+        </div>
+        <div class="col-span-12 lg:col-span-10">
+          <h2 class="font-serif-display text-[#1f2937] font-light leading-[1.05] text-[36px] sm:text-[48px] lg:text-[60px]">
+            Wenn Sie mehr aus Ihrem Geschäft herausholen möchten.
+          </h2>
+          <p class="mt-6 max-w-[640px] text-[16px] leading-[1.6] text-[#6b7280]">
+            Von den Gewinntreibern über das Erlösmodell bis zur Wachstumsplanung. Für jede Herausforderung gibt es die richtige Herangehensweise.
+          </p>
+        </div>
       </div>
-      <div class="col-span-12 lg:col-span-10">
-        <h2
-          class="font-serif-display text-[#1f2937] font-light leading-[1.05] text-[36px] sm:text-[48px] lg:text-[60px]"
+
+      <div class="border-t border-[#1f2937]">
+        {angebote.map((s) => (
+          <article class="group grid grid-cols-12 gap-6 lg:gap-10 py-10 lg:py-12 border-b border-[#e5e7eb] hover:bg-white transition-colors">
+            <div class="col-span-12 lg:col-span-1">
+              <span class="font-serif-display text-[#16a34a] text-[28px]">
+                {s.num}
+              </span>
+            </div>
+            <div class="col-span-12 lg:col-span-4">
+              <span class="label-eyebrow mb-6 block">
+                {s.question}
+              </span>
+              <h3 class="font-serif-display text-[#1f2937] text-[26px] lg:text-[30px] leading-[1.15]">
+                {s.title}
+              </h3>
+            </div>
+            <div class="col-span-12 lg:col-span-6 lg:col-start-7">
+              <p class="text-[15px] lg:text-[16px] leading-[1.65] text-[#1f2937]">
+                <span class="font-bold text-[#1f2937] block">Die Lösung:</span>
+                {s.description}
+              </p>
+              <a
+                href={`/angebot#${s.id}`}
+                class="mt-4 inline-flex items-center gap-1.5 text-[14px] font-medium text-[#16a34a] hover:text-[#15803d] transition-colors"
+                aria-label={`Mehr erfahren über ${s.title}`}
+              >
+                Mehr erfahren
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 flex justify-center">
+        <a
+          href="/angebot"
+          class="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#16a34a] hover:text-[#15803d] transition-colors"
         >
-          Auf Ihre Bedürfnisse ausgerichtet.
-        </h2>
-        <p class="mt-4 max-w-[700px] text-[15px] leading-[1.6] text-[#6b7280]">
-          Ob einmaliges Projekt oder laufende Begleitung, Sie wählen die für Sie passende Art der Zusammenarbeit.
-        </p>
+          Angebot →
+        </a>
       </div>
     </div>
+  </section>
+)}
 
-    <!-- Card grid: 1 full-width + 2 half-width -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+{/* ── Page-Variante: Alternating Text/Photo auf der Angebotsseite ── */}
+{variant === 'page' && (
+  <section class="bg-white">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10">
+      {angebote.map((s, i) => (
+        <article
+          id={s.id}
+          class={`grid grid-cols-12 gap-8 lg:gap-16 items-center py-16 lg:py-24 scroll-mt-24 ${i > 0 ? 'border-t border-[#e5e7eb]' : ''}`}
+        >
+          {/* Text column */}
+          <div class={`col-span-12 lg:col-span-7 lg:row-start-1 ${s.imageSide === 'left' ? 'lg:col-start-6' : 'lg:col-start-1'}`}>
+            <div class="flex items-baseline gap-3">
+              <span class="font-serif-display text-[#16a34a] text-[28px]">{s.num}</span>
+              <h2 class="font-serif-display text-[#1f2937] text-[26px] lg:text-[30px] leading-[1.15]">
+                {s.title}
+              </h2>
+            </div>
+            <p class="mt-3 text-[15px] text-[#6b7280] italic font-serif-display">
+              {s.description}
+            </p>
 
-      <!-- Karte 1 -->
-      <article class="angebot-card angebot-card--featured lg:col-span-2 bg-[#f3f6f4] border border-[#e5e7eb] border-t-4 border-t-[#16a34a] p-8 lg:p-10 flex flex-col">
-        <h3 class="angebot-card__title font-serif-display text-[#1f2937] text-[22px] lg:text-[24px] leading-tight mb-3">
-          Gewinnmodul
-        </h3>
-        <p class="angebot-card__promise text-[14px] font-medium text-[#16a34a] mb-5">
-          Klare Ergebnisse, die auf Ihre Bedürfnisse ausgerichtet sind.
-        </p>
-        <div class="mb-5">
-          <p class="angebot-card__price text-[20px] lg:text-[22px] font-semibold text-[#1f2937] leading-snug">
-            CHF 4'900 pro Modul
-          </p>
-          <p class="angebot-card__secondary text-[13px] lg:text-[14px] leading-[1.5] text-[#6b7280] mt-1">
-            Alle sechs Module: CHF 24'500, entspricht 6 für 5
-          </p>
-        </div>
-        <p class="angebot-card__fit text-[13px] leading-[1.55] text-[#6b7280] mt-auto pt-4 border-t border-[#e5e7eb]">
-          Die Module des P·R·O·F·I·T Frameworks, einzeln oder als Gesamtpaket.
-        </p>
-      </article>
+            <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+              {s.items.map((it) => (
+                <li class="flex items-start gap-3 text-[15px] leading-[1.5] text-[#1f2937]">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mt-0.5 text-[#16a34a] shrink-0"><path d="M20 6 9 17l-5-5"/></svg>
+                  <span>{it}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-      <!-- Karte 2 -->
-      <article class="angebot-card bg-white border border-[#e5e7eb] p-8 lg:p-10 flex flex-col">
-        <h3 class="angebot-card__title font-serif-display text-[#1f2937] text-[22px] lg:text-[24px] leading-tight mb-3">
-          Gewinnoptimierung
-        </h3>
-        <p class="angebot-card__promise text-[14px] font-medium text-[#16a34a] mb-5">
-          Kontinuierliche Kontrolle auch nach Projektabschluss.
-        </p>
-        <div class="mb-5">
-          <p class="angebot-card__price text-[20px] lg:text-[22px] font-semibold text-[#1f2937] leading-snug lg:whitespace-nowrap">
-            1&nbsp;% des Monatsumsatzes
-          </p>
-          <p class="angebot-card__secondary text-[13px] lg:text-[14px] leading-[1.5] text-[#6b7280] mt-2.5 lg:whitespace-nowrap">
-            Maximal CHF&nbsp;3'700 pro Monat
-          </p>
-          <p class="angebot-card__secondary text-[13px] lg:text-[14px] leading-[1.5] text-[#6b7280] mt-1.5">
-            Einmaliges Setup: CHF&nbsp;2'900
-          </p>
-        </div>
-        <p class="angebot-card__fit text-[13px] leading-[1.55] text-[#6b7280] mt-auto pt-4 border-t border-[#e5e7eb]">
-          Monatliche Abstimmung · laufende Aktualisierung von Modellen und Dashboards · Erfolgskontrolle laufender Massnahmen
-        </p>
-      </article>
-
-      <!-- Karte 3 -->
-      <article class="angebot-card bg-white border border-[#e5e7eb] p-8 lg:p-10 flex flex-col">
-        <h3 class="angebot-card__title font-serif-display text-[#1f2937] text-[22px] lg:text-[24px] leading-tight mb-3">
-          Gewinnsteuerung
-        </h3>
-        <p class="angebot-card__promise text-[14px] font-medium text-[#16a34a] mb-5">
-          Proaktive Planung auch nach Projektabschluss.
-        </p>
-        <div class="mb-5">
-          <p class="angebot-card__price text-[20px] lg:text-[22px] font-semibold text-[#1f2937] leading-snug lg:whitespace-nowrap">
-            2&nbsp;% des Monatsumsatzes
-          </p>
-          <p class="angebot-card__secondary text-[13px] lg:text-[14px] leading-[1.5] text-[#6b7280] mt-2.5 lg:whitespace-nowrap">
-            Maximal CHF&nbsp;7'400 pro Monat
-          </p>
-          <p class="angebot-card__secondary text-[13px] lg:text-[14px] leading-[1.5] text-[#6b7280] mt-1.5">
-            Einmaliges Setup: CHF&nbsp;4'900
-          </p>
-        </div>
-        <p class="angebot-card__fit text-[13px] leading-[1.55] text-[#6b7280] mt-auto pt-4 border-t border-[#e5e7eb]">
-          Wöchentliche Abstimmung · Umsetzung zentraler Pricing-Projekte · alle Leistungen der Gewinnoptimierung
-        </p>
-      </article>
+          {/* Photo column */}
+          <div class={`col-span-12 lg:col-span-5 lg:row-start-1 ${s.imageSide === 'left' ? 'lg:col-start-1' : 'lg:col-start-8'}`}>
+            <div class="relative aspect-[4/5] w-full bg-[#f3f4f6] border border-[#e5e7eb] overflow-hidden grayscale angebot-media">
+              <Image
+                src={s.image}
+                alt={s.alt}
+                widths={[400, 600, 800, 1200]}
+                sizes="(max-width: 1024px) 90vw, 40vw"
+              />
+            </div>
+          </div>
+        </article>
+      ))}
     </div>
+  </section>
+)}
 
-    <p class="mt-5 text-[13px] leading-[1.5] text-[#6b7280]">
-      Berechnungsbasis: Umsatz des abgelaufenen Monats. Monatlich kündbar.
-    </p>
-
-    <div class="mt-8">
-      <a
-        href="https://tidycal.com/gewinnarchitekt/kennenlernen"
-        target="_blank"
-        rel="noopener"
-        data-ph-event="cta_clicked"
-        data-ph-location="angebot_cards"
-        class="inline-flex items-center gap-2 bg-[#16a34a] text-white text-[14px] font-medium px-6 py-4 hover:bg-[#15803d] transition-colors w-full sm:w-auto justify-center"
-      >
-        Erstgespräch buchen: 20 Minuten, kostenlos
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
+<style is:global>
+  .angebot-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+  .angebot-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(31, 41, 55, 0.75), rgba(31, 41, 55, 0.5) 50%, rgba(31, 41, 55, 0.3)), rgba(31, 41, 55, 0.8);
+    opacity: 0.40;
+  }
+  .angebot-media img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    transform: scale(1.14);
+    transform-origin: left top;
+    display: block;
+    filter: grayscale(1) contrast(1.03);
+  }
+</style>

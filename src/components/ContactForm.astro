@@ -6,7 +6,7 @@
   <!-- Success State Message (completely replaces the form on HTTP 200) -->
   <div id="success-message" class="hidden py-8 border-t border-[#e5e7eb]">
     <p class="text-[16px] leading-[1.65] text-[#1f2937] font-medium">
-      Danke — Ihre Nachricht ist angekommen und ich melde mich zeitnah bei Ihnen.
+      Danke, Ihre Nachricht ist angekommen und ich melde mich zeitnah bei Ihnen.
     </p>
   </div>
 
@@ -45,7 +45,7 @@
       />
     </div>
 
-    <!-- 4. Firmenname (optional) -->
+    <!-- 3. Firmenname (optional) -->
     <div class="space-y-2">
       <label for="firmenname" class="block text-[11px] uppercase tracking-[0.18em] font-medium text-[#6b7280]">
         Firmenname
@@ -58,7 +58,7 @@
       />
     </div>
 
-    <!-- 5. Nachricht -->
+    <!-- 4. Nachricht -->
     <div class="space-y-2 nachricht-wrapper">
       <label for="nachricht" class="block text-[11px] uppercase tracking-[0.18em] font-medium text-[#6b7280]">
         Nachricht *
@@ -185,7 +185,7 @@
       } finally {
         // The "Senden …" submitting state must never outlive the response.
         // On success the form is hidden, so resetting here is invisible; on
-        // error it returns the button to an enabled, retryable "Senden".
+        // error it returns the button to its enabled, retryable label.
         submitBtn.disabled = false;
         submitBtn.textContent = originalLabel;
       }
@@ -200,10 +200,10 @@
   }
 
   /* Desktop: the grid stretches both columns to a shared height
-     (see items-stretch on the wrapper in Profil.astro). The form
+     (see items-stretch on the wrapper in Kontakt.astro). The form
      column becomes a full-height flex column and the textarea
-     absorbs the leftover space, so "Senden" drops to the column
-     bottom and aligns with "Potenzial-Check starten" on the left. */
+     absorbs the leftover space, so "oder Nachricht senden" drops to
+     the column bottom and aligns with "Termin vereinbaren" on the left. */
   @media (min-width: 1024px) {
     .contact-form-container {
       height: 100%;

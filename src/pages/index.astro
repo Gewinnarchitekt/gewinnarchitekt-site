@@ -5,8 +5,8 @@ import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
 import Diagnose from "../components/Diagnose.astro";
 import Zielpublikum from "../components/Zielpublikum.astro";
-import Leistungen from "../components/Leistungen.astro";
-import Profil from "../components/Profil.astro";
+import Angebot from "../components/Angebot.astro";
+import Kontakt from "../components/Kontakt.astro";
 import Footer from "../components/Footer.astro";
 import SiteSchema from "../components/SiteSchema.astro";
 import heroBg from "../assets/hero-bg.jpg";
@@ -57,9 +57,9 @@ const optimizedBg = await getImage({ src: heroBg, width: 1200, format: 'webp', q
 		<Nav />
 		<Hero bgUrl={optimizedBg.src} />
 		<Diagnose />
-		<Leistungen />
+		<Angebot />
 		<Zielpublikum />
-		<Profil />
+		<Kontakt />
 		<Footer />
 	</body>
 </html>

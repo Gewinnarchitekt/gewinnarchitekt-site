@@ -12,7 +12,7 @@ Startups und KMU mit digitalen Produkten. Angesprochen wird eine Person, die Ums
 | Seite | Elemente in dieser Reihenfolge |
 | --- | --- |
 | Home | Hero mit Logo-Leiste, Diagnose, Angebot (drei Bereiche), Zielpublikum, Kontakt |
-| Angebot | Leistungen im Überblick, Ablauf, Angebot (Formen der Zusammenarbeit), FAQ, Kontakt |
+| Angebot | Angebot im Überblick (drei Bereiche), Ablauf, Preise (Gewinnmodul, Gewinnoptimierung, Gewinnsteuerung), FAQ, Kontakt |
 | Über mich | Werdegang, Faktenkarte, Kontakt |
 | Impressum, Datenschutz | rechtliche Pflichtseiten |
 
@@ -21,7 +21,7 @@ Navigation: Home · Angebot · Über mich · Kontakt, dazu der Button «Termin v
 ## Grundsätze
 1. Jedes Element hat ein Ziel. Ein Element ohne Ziel wird entfernt.
 2. Dieselbe Aussage steht nicht in zwei Sektionen.
-3. Der erste Schritt: 20 Minuten Kennenlernen, 60 Minuten Bestandesaufnahme, danach ein konkretes Angebot. Beides kostenlos.
+3. Der erste Schritt: 20 Minuten Kennenlernen, 60 Minuten Gewinndiagnose, danach eine verbindliche Offerte. Beides kostenlos.
 4. Eine E-Mail-Adresse: info@gewinnarchitekt.ch. Terminbuchung über https://tidycal.com/gewinnarchitekt/kennenlernen.
 5. Sprache: Deutsch (Schweiz), Sie-Form, ss statt ß, Anführungszeichen «…».
 6. Visuelles: Die bestehende Umsetzung ist die Referenz. Neue Elemente übernehmen Stil und Abstände der vorhandenen.
